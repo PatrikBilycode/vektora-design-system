@@ -1,4 +1,85 @@
 :root {
+  --black: #050611;
+  --midnight: #10132b;
+  --cyan: #00d9ff;
+  --blue: #065cff;
+  --violet: #6325ed;
+  --purple: #db36ff;
+  --platinum: #f5f5fa;
+  --silver: #a9b0c9;
+  --bg: var(--black);
+  --surface: #101220;
+  --fg: var(--platinum);
+  --muted: var(--silver);
+  --accent: var(--cyan);
+  --primary: var(--blue);
+  --end: var(--purple);
+  --font: VektoraManrope, Arial, sans-serif;
+  --display: var(--font);
+  --radius: 10px;
+  --gap: 20px;
+  --shadow: 0 12px 35px #0001;
+  color-scheme: dark;
+}
+:root[data-mode="light"] {
+  --bg: #f4f6fb;
+  --fg: #10132b;
+  --surface: white;
+  --muted: #505b73;
+  --accent: #005dc4;
+  --end: var(--violet);
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  font: 500 15px/1.6 var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  --line: color-mix(in srgb, var(--fg) 13%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:root {
   --rail: 252px;
 }
 body {
@@ -8,7 +89,7 @@ body {
 aside,
 .top,
 .example > header,
-dialog {
+#modal {
   background: color-mix(in srgb, var(--bg) 96%, var(--fg));
 }
 aside {
@@ -50,9 +131,9 @@ aside nav a,
   gap: 9px;
   padding-left: 9px;
 }
-.brand svg {
-  height: 32px;
-  width: 36px;
+.brand img {
+  width: 150px;
+  height: auto;
 }
 .brand small {
   font-size: 11px;
@@ -268,20 +349,9 @@ option {
   margin: auto;
   max-width: 100%;
 }
-dialog {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-  width: min(660px, 94vw);
-  max-height: 85dvh;
-}
-dialog::backdrop,
 .shade {
   background: #010311ac;
   backdrop-filter: blur(5px);
-}
-dialog > .v-row {
-  margin-bottom: 20px;
 }
 #content p {
   margin-block: 14px;
@@ -301,14 +371,6 @@ pre {
 #open,
 .shade {
   display: none;
-}
-.back {
-  display: inline-block;
-  padding: 10px 5.6%;
-  color: var(--accent);
-}
-.v-bar .back {
-  padding: 0;
 }
 @media (max-width: 1050px) {
   aside {
@@ -381,8 +443,5 @@ pre {
   }
   .picker select {
     padding-block: 8px;
-  }
-  .vk figure {
-    margin-inline: 0;
   }
 }

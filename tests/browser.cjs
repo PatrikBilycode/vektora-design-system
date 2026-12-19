@@ -1,6 +1,119 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const url = "http://127.0.0.1:8080/";
+async function verifyIsolation(p) {
+  // Use the existing catalog as a host without its own global resets.
+  await p.goto(url);
+  const result = await p.evaluate(() => {
+    document.querySelector('link[href="catalog.css"]').disabled = true;
+    const library = document.querySelector('link[href="system.css"]');
+    const host = document.createElement("section");
+    host.dataset.brand = "forma";
+    host.dataset.mode = "light";
+    host.innerHTML =
+      '<h1>Host</h1><a href="#">Link</a><p>Text</p><button class="v-btn">Test</button><input><textarea></textarea><select></select><svg></svg><dialog></dialog><div class="v-card"></div>';
+    document.body.prepend(host);
+    host.querySelector("button").focus();
+    function snapshot() {
+      return [
+        document.documentElement,
+        document.body,
+        host,
+        ...host.children,
+      ].map((el) => {
+        const css = getComputedStyle(el);
+        return Object.fromEntries(
+          [...css]
+            .filter(
+              (k) =>
+                ![
+                  "height",
+                  "block-size",
+                  "perspective-origin",
+                  "transform-origin",
+                ].includes(k),
+            )
+            .map((k) => [k, css.getPropertyValue(k)]),
+        );
+      });
+    }
+    const inside = () =>
+      getComputedStyle(document.querySelector(".preview .v-btn"))
+        .backgroundColor;
+    library.disabled = true;
+    const before = snapshot(),
+      plain = inside();
+    library.disabled = false;
+    const after = snapshot();
+    const changed = after.flatMap((styles, i) =>
+      Object.keys(styles)
+        .filter((k) => styles[k] !== before[i][k])
+        .map((k) => i + ":" + k),
+    );
+    return { changed, styled: inside() !== plain };
+  });
+  assert.deepEqual(result, { changed: [], styled: true });
+}
+async function verifyCopy(p) {
+  await p.selectOption(".picker select", "luma");
+  await p.click("#mode");
+  await p.locator(".source").first().click();
+  const html = await p.textContent("#content pre");
+  assert.match(html, /data-brand="luma" data-mode="light"/);
+  await p.click("#content button");
+  await p.waitForFunction(
+    () =>
+      document
+        .querySelector("#content button")
+        .textContent.includes("Hotovo") || getSelection().toString().length > 0,
+  );
+  if (await p.evaluate(() => getSelection().toString().length > 0))
+    await p.keyboard.press("Control+c");
+  await p.keyboard.press("Escape");
+  const paste = async () => {
+    await p.evaluate(() =>
+      document.body.prepend(document.createElement("textarea")),
+    );
+    await p.focus("body > textarea");
+    await p.keyboard.press("Control+v");
+    assert.equal(await p.inputValue("body > textarea"), html);
+    await p.evaluate(() => document.querySelector("body > textarea").remove());
+  };
+  await paste();
+  for (const unavailable of [true, false]) {
+    await p.evaluate(() => {
+      const input = document.createElement("textarea");
+      input.value = "reset";
+      document.body.append(input);
+      input.select();
+    });
+    await p.keyboard.press("Control+c");
+    await p.evaluate(() => document.querySelector("body > textarea").remove());
+    await p.evaluate(
+      (missing) =>
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: missing
+            ? undefined
+            : {
+                writeText: () =>
+                  Promise.reject(new DOMException("Denied", "NotAllowedError")),
+              },
+        }),
+      unavailable,
+    );
+    if (unavailable) await p.locator("[data-copy]").first().click();
+    else {
+      await p.locator(".source").first().click();
+      await p.click("#content button");
+    }
+    await p.getByText(/Ctrl\+C/).waitFor();
+    assert.equal(await p.evaluate(() => getSelection().toString()), html);
+    await p.keyboard.press("Control+c");
+    await p.keyboard.press("Escape");
+    await paste();
+  }
+}
 async function test() {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
@@ -47,6 +160,25 @@ async function test() {
       );
       if (issues.length) errors.push([p.url(), issues]);
     }
+    await verifyIsolation(p);
+    await p.goto(url);
+    await verifyCopy(p);
+    console.log("CSS isolation and HTTP copy OK");
+    const file = require("node:url").pathToFileURL(
+      require("node:path").resolve("index.html"),
+    ).href;
+    let fileBlocked = false;
+    try {
+      await p.goto(file);
+    } catch (error) {
+      if (!error.message.includes("ERR_BLOCKED_BY_ADMINISTRATOR")) throw error;
+      fileBlocked = true;
+      console.warn("SKIP file:// blocked by browser policy");
+    }
+    if (!fileBlocked) {
+      await verifyCopy(p);
+      console.log("file copy OK");
+    }
     for (const width of [360, 768, 1440]) {
       await p.setViewportSize({ width, height: width === 360 ? 800 : 1000 });
       for (const name of ["web", "dashboard", "index"]) {
@@ -75,6 +207,12 @@ async function test() {
           await p.click("form button");
           assert.match(await p.textContent("[role=status]"), /platný/);
         }
+      }
+      for (const file of ["logo.svg", "logo-light.svg"]) {
+        const logo = p.locator(".brand img");
+        assert.equal(await logo.getAttribute("src"), "assets/official/" + file);
+        await logo.evaluate((img) => img.decode());
+        await p.click("#mode");
       }
       if (width < 1050) {
         await p.click("#open");

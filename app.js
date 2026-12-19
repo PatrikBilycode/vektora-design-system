@@ -6,31 +6,28 @@ const tool = (i, text, attr = "") =>
 const back = '<a class="back" href="index.html">← Katalog komponent</a>';
 if (page === "web") {
   document.title = "Forma · Architektonický ateliér";
-  root.dataset.brand = "forma";
-  root.dataset.mode = "light";
-  document.body.innerHTML = `<div class="vk">${back}${header}<main>${split}<section class="v-block" id="services">${label("Naše služby")}<h2 class="v-heading">Od studie po realizaci</h2>${services}</section><section class="v-block" id="projects">${label("Portfolio")}<h2 class="v-heading">Vybrané stavby</h2>${portfolio}${quote}</section><section class="v-block v-split" id="contact"><div>${label("Kontakt")}<h2 class="v-heading">Řekněte nám o svém projektu.</h2><p>Úvodní konzultace · Praha a online</p></div>${contact}</section></main>${footer}</div>`;
+  document.body.innerHTML = `<div class="vk" data-brand="forma" data-mode="light">${back}${header}<main>${split}<section class="v-block" id="services">${label("Naše služby")}<h2 class="v-heading">Od studie po realizaci</h2>${services}</section><section class="v-block" id="projects">${label("Portfolio")}<h2 class="v-heading">Vybrané stavby</h2>${portfolio}${quote}</section><section class="v-block v-split" id="contact"><div>${label("Kontakt")}<h2 class="v-heading">Řekněte nám o svém projektu.</h2><p>Úvodní konzultace · Praha a online</p></div>${contact}</section></main>${footer}</div>`;
   if (location.hash)
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } else if (page === "dashboard") {
   document.title = "Luma · Přehled";
-  root.dataset.brand = "luma";
-  document.body.innerHTML = `<div class="vk"><header class="v-bar"><b class="v-brand">◈ Luma</b>${back}</header><main class="v-block v-stack"><div><h1>Přehled studia</h1><p>${demo}</p></div>${metrics}<div class="v-split">${chart}${calendar}</div>${table}</main></div>`;
+  document.body.innerHTML = `<div class="vk" data-brand="luma" data-mode="dark"><header class="v-bar"><b class="v-brand">◈ Luma</b>${back}</header><main class="v-block v-stack"><div><h1>Přehled studia</h1><p>${demo}</p></div>${metrics}<div class="v-split">${chart}${calendar}</div>${table}</main></div>`;
   initCalendars();
 } else {
   const nav = categories
     .map(([i, title]) => `<a href="#${i}">${icon(i)}${title}</a>`)
     .join("");
-  const brand = `<a class="brand" href="#panels-top-left"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="#00d9ff" d="M0 2H10L21 22L17 32Z"/><path fill="#507aff" d="M15 2H24L26 6L21 15Z"/><path fill="#00acff" d="M31 2H42L23 35H16Z"/></svg>VEKTORA<small>v1.0</small></a>`;
+  const brand = `<a class="brand" href="#panels-top-left"><img src="assets/official/logo.svg" alt="VEKTORA"><small>v1.0</small></a>`;
   document.body.innerHTML = `<aside>${brand}<nav><h2>Komponenty</h2>${nav}<h2>Ukázkové stránky</h2><a href="web.html">${icon("globe")} Zákaznický web ${icon("arrow-up-right")}</a><a href="dashboard.html">${icon("layout-grid")} Administrace ${icon("arrow-up-right")}</a></nav><button id="guide">${icon("book-open")} Dokumentace</button></aside><div class="shade"></div>
 <div class="shell"><header class="top">${tool("menu", "Navigace", 'id="open"')}<div class="crumb">${icon("layers")} Komponenty ${icon("chevron-right")} <b></b></div><div class="tools"><button id="search">${icon("search")}<span>Hledat komponenty</span><kbd>Ctrl K</kbd></button>${tool("sun", "Změnit režim", 'id="mode"')}</div></header>
-<main id="catalog"></main></div><dialog id="modal"><div class="v-row"><h2></h2>${tool("x", "Zavřít", 'id="close"')}</div><div id="content"></div></dialog>`;
+<main id="catalog"></main></div><dialog class="vk" id="modal"><div class="v-row"><h2></h2>${tool("x", "Zavřít", 'id="close"')}</div><div id="content"></div></dialog>`;
   let brandName = "vektora",
     mode = "dark";
   const modal = $("#modal");
   function show(title, html) {
     modal.querySelector("h2").textContent = title;
     $("#content").innerHTML = html;
-    modal.showModal();
+    if (!modal.open) modal.showModal();
   }
   $("#close").onclick = () => modal.close();
   $("#guide").onclick = () =>
@@ -90,6 +87,11 @@ if (page === "web") {
   });
   function theme() {
     root.dataset.mode = mode;
+    modal.dataset.mode = mode;
+    $(".brand img").src =
+      mode === "dark"
+        ? "assets/official/logo.svg"
+        : "assets/official/logo-light.svg";
     $("#mode").innerHTML = icon(mode === "dark" ? "sun" : "moon");
     document.querySelectorAll(".preview").forEach((el) => {
       el.dataset.brand = brandName;
@@ -137,17 +139,19 @@ if (page === "web") {
       );
       async function copy(btn) {
         try {
+          const original = btn.innerHTML;
           await navigator.clipboard.writeText(code());
           btn.innerHTML = icon("check") + " Hotovo";
-          setTimeout(() => (btn.innerHTML = icon("copy")), 1500);
+          setTimeout(() => (btn.innerHTML = original), 1500);
         } catch {
-          source();
+          if (!modal.open) source();
+          $("#content pre").focus();
           const r = document.createRange();
           r.selectNodeContents($("#content pre"));
           getSelection().removeAllRanges();
           getSelection().addRange(r);
           $("#content p").textContent =
-            "Zkopírujte označené HTML pomocí Ctrl+C.";
+            "Zkopírujte označené HTML pomocí Ctrl+C (na Macu Cmd+C).";
         }
       }
       function source() {

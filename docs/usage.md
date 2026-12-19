@@ -3,8 +3,8 @@
 ## Přenos
 
 1. Vyberte identitu, režim a variantu. Přes **Kód** otevřete popis a HTML. Ikona kopírování zkopíruje původní šablonu včetně obalu .vk a inline SVG, bez právě zadaných údajů.
-2. Přeneste system.css a assets ve stejném vzájemném umístění. Vložte HTML do cílové stránky. Obal .vk zajišťuje kontext pro responzivní pravidla. Při vložení do existujícího projektu zkontrolujte globální styly pro body, nadpisy, odkazy, tlačítka a svg v system.css.
-3. Pro statické bloky stačí CSS. Pro plné demo načtěte v pořadí uvedeném níže lokální skripty. Vlastní stránka nepotřebuje app.js ani catalog.css. Ukázkové odkazy na web.html, dashboard.html a index.html přepište na vlastní cíle.
+2. Přeneste system.css a assets ve stejném vzájemném umístění. Vložte HTML do cílové stránky. Obal .vk zajišťuje kontext pro responzivní pravidla. Styly knihovny platí na .vk a uvnitř něj. Písmo je registrováno pod názvem VektoraManrope. Styly hostitelského webu mohou stále působit dovnitř komponent, proto po vložení zkontrolujte jejich vzhled.
+3. Pro statické bloky stačí CSS. Pro plné demo načtěte v pořadí uvedeném níže lokální skripty. Vlastní stránka nepotřebuje app.js, catalog.css ani examples.css. Ukázkové odkazy na web.html, dashboard.html a index.html přepište na vlastní cíle.
 4. U každé stránky ponechte jeden hlavní nadpis, upravte úrovně dalších nadpisů, názvy tlačítek, alternativní texty a měnu. Ověřte focusem a klávesou Enter všechny akce.
 
 ```html
@@ -19,10 +19,10 @@ V customer.js zavolejte `initCalendars(document)` jednou po vložení kalendář
 
 ## Vlastní identita
 
-Přidejte za system.css vlastní CSS. Nastavte značku a režim na stejném prvku, například `<div class="vk" data-brand="dub" data-mode="light">`. Pro celý web můžete atributy dát na html a obaly .vk ponechat bez atributů. Pro přepínač katalogu doplňte option v app.js.
+Přidejte za system.css vlastní CSS. Nastavte značku a režim na stejném prvku, například `<div class="vk" data-brand="dub" data-mode="light">`. Pro celý web použijte společný obal .vk kolem obsahu. Samostatné obaly potřebují vlastní atributy. Pro přepínač katalogu doplňte option v app.js.
 
 ```css
-[data-brand="dub"] {
+.vk[data-brand="dub"] {
   --primary: #285138;
   --accent: #b7eead;
   --end: #dcffc5;
@@ -36,7 +36,7 @@ Přidejte za system.css vlastní CSS. Nastavte značku a režim na stejném prvk
   --gap: 24px;
   --shadow: 0 8px 22px #0002;
 }
-[data-brand="dub"][data-mode="light"] {
+.vk[data-brand="dub"][data-mode="light"] {
   --bg: #f9fcf7;
   --surface: white;
   --fg: #102719;

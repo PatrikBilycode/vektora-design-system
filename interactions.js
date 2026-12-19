@@ -1,5 +1,5 @@
 function initCalendars(root = document) {
-  root.querySelectorAll("[data-calendar]").forEach((el) => {
+  root.querySelectorAll(".vk [data-calendar]").forEach((el) => {
     const month = new Date();
     month.setDate(1);
     let selected = "";
@@ -49,7 +49,7 @@ function initCalendars(root = document) {
   });
 }
 document.addEventListener("change", (e) => {
-  if (e.target.matches("[data-filter]"))
+  if (e.target.matches(".vk [data-filter]"))
     e.target
       .closest(".v-table")
       .querySelectorAll("tbody tr")
@@ -60,13 +60,13 @@ document.addEventListener("change", (e) => {
       );
 });
 document.addEventListener("submit", (e) => {
-  if (!e.target.matches("[data-demo]")) return;
+  if (!e.target.matches(".vk [data-demo]")) return;
   e.preventDefault();
   e.target.querySelector("[role=status]").textContent =
     "Demo · Formulář je platný. Žádné údaje nebyly odeslány ani uloženy.";
 });
 document.addEventListener("click", (e) => {
-  const action = e.target.closest("[data-action]")?.dataset.action;
+  const action = e.target.closest(".vk [data-action]")?.dataset.action;
   if (!action) return;
   const dialog = document.createElement("dialog");
   dialog.className = "vk";
