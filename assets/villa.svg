@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 610">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#98abae"/><stop offset="1" stop-color="#ffedd6"/></linearGradient>
+<pattern id="slats" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#84492c"/><rect width="3" height="9" fill="#462915"/></pattern>
+<filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="3"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V610H0z"/>
+<circle cx="480" cy="128" r="87" fill="#fff3d4"/>
+<path fill="#646953" d="M0 350L640 260V610H0"/>
+<path fill="#d2b292" d="M0 535L640 429V610H0"/>
+<path fill="#392f28" d="M64 310L445 240L640 320V465L335 510L64 465Z"/>
+<path fill="url(#slats)" d="M64 320L214 350V490L64 465Z"/>
+<path fill="#677777" d="M332 370L616 327V460L332 500Z"/>
+<path stroke="#302a26" stroke-width="8" d="M407 350V493M477 330V480M545 330V470"/>
+<path fill="#f3dcc0" d="M26 163L344 80V396L26 361Z"/>
+<path fill="#ae8463" d="M344 80L640 193V355L344 396Z"/>
+<path fill="#473127" d="M56 207L297 162V329L56 315Z"/>
+<path fill="url(#slats)" d="M56 207L171 186V322L56 315ZM395 165L640 236V317L395 339Z"/>
+<path fill="#edcfac" d="M26 352L74 357V469L26 461ZM284 377L344 384V514L284 505Z"/>
+<path fill="#f9e9cf" d="M344 514L640 470V485L344 535L0 479V457Z"/>
+<path fill="#537b81" d="M0 520L490 610H0Z"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0H640V610H0z"/>
+</svg>

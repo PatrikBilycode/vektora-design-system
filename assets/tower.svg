@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 610">
+<defs><pattern id="a" width="70" height="95" patternUnits="userSpaceOnUse"><rect width="70" height="95" fill="#d29371"/><path fill="#553126" d="M12 12H56V84H12Z"/><path fill="#897267" d="M24 25H56V84H24Z"/></pattern>
+<filter id="grain"><feTurbulence baseFrequency=".6" numOctaves="3"/></filter></defs>
+<rect width="640" height="610" fill="#e1d8c6"/><circle fill="#fff3d4" cx="110" cy="140" r="85"/>
+<path fill="url(#a)" transform="translate(330 25) skewY(24)" d="M0 0H350V700H0Z"/>
+<path fill="url(#a)" transform="translate(330 25) skewY(-32)" d="M-280 0H0V700H-280Z"/>
+<path fill="#3c160e" opacity=".53" d="M50 200L330 25V610H50Z"/>
+<path filter="url(#grain)" opacity=".17" d="M0 0H640V610H0z"/></svg>

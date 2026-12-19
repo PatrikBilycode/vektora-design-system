@@ -1,0 +1,388 @@
+:root {
+  --rail: 252px;
+}
+body {
+  background: color-mix(in srgb, var(--bg) 97%, var(--fg));
+  font-size: 14px;
+}
+aside,
+.top,
+.example > header,
+dialog {
+  background: color-mix(in srgb, var(--bg) 96%, var(--fg));
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  z-index: 5;
+  padding: 0 16px;
+}
+.brand,
+.top,
+.crumb,
+.tools,
+.devices,
+.example > header,
+.example h2,
+.picker,
+.source,
+#search,
+aside nav a,
+#guide,
+#content nav a {
+  display: flex;
+  align-items: center;
+}
+.brand,
+.top {
+  height: 76px;
+  flex-shrink: 0;
+}
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.065em;
+  gap: 9px;
+  padding-left: 9px;
+}
+.brand svg {
+  height: 32px;
+  width: 36px;
+}
+.brand small {
+  font-size: 11px;
+  letter-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  padding: 1px 6px;
+}
+aside nav h2 {
+  color: var(--muted);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 28px 14px 12px;
+}
+aside nav a,
+#guide,
+#content nav a {
+  gap: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 2px 0;
+}
+aside nav a:hover,
+#guide:hover,
+#content a:hover,
+.tool:hover,
+.source:hover,
+#search:hover {
+  background: var(--line);
+  color: var(--fg);
+}
+aside [aria-current] {
+  background: var(--wash);
+  color: var(--accent);
+}
+aside nav a svg + svg {
+  margin-left: auto;
+  width: 15px;
+}
+aside nav {
+  padding-bottom: 30px;
+}
+#guide {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-block: 20px;
+  border-radius: 0;
+}
+.shell {
+  margin-left: var(--rail);
+}
+.top,
+.example > header,
+.intro {
+  justify-content: space-between;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+  padding-inline: 4%;
+}
+.crumb,
+.tools,
+.source,
+#search,
+.picker {
+  gap: 12px;
+}
+.crumb,
+#search,
+.tool {
+  color: var(--muted);
+}
+.crumb b {
+  color: var(--fg);
+}
+.crumb svg + svg,
+.picker svg:last-child {
+  width: 15px;
+}
+#search,
+.picker,
+.source,
+#content input {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 650;
+}
+kbd {
+  font: 500 11px var(--font);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-left: 25px;
+}
+.tool {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 7px;
+}
+#mode {
+  color: var(--fg);
+}
+#mode svg {
+  width: 21px;
+  height: 21px;
+}
+#catalog {
+  max-width: 1410px;
+  margin: auto;
+  padding: 42px 4% 80px;
+}
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.intro h1 {
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+.intro p {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.picker {
+  position: relative;
+  padding: 0;
+}
+.picker select {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  padding: 12px 42px;
+  font-weight: 750;
+}
+option {
+  background: var(--surface);
+  color: var(--fg);
+}
+.picker svg {
+  position: absolute;
+  left: 14px;
+  color: var(--accent);
+}
+.picker svg:last-child {
+  left: auto;
+  right: 13px;
+  color: var(--fg);
+}
+.example {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+.example > header {
+  padding: 14px 21px;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.example h2 {
+  font-size: 16px;
+  gap: 13px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.example h2 span {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--wash);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.devices {
+  gap: 3px;
+  border-right: 1px solid var(--line);
+  padding-right: 14px;
+}
+.devices [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--wash);
+}
+.source {
+  background: none;
+  border: 0;
+  gap: 8px;
+  padding: 7px;
+}
+.stage {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 8px,
+    var(--line) 9px
+  );
+}
+.preview {
+  margin: auto;
+  max-width: 100%;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  width: min(660px, 94vw);
+  max-height: 85dvh;
+}
+dialog::backdrop,
+.shade {
+  background: #010311ac;
+  backdrop-filter: blur(5px);
+}
+dialog > .v-row {
+  margin-bottom: 20px;
+}
+#content p {
+  margin-block: 14px;
+}
+#content input {
+  width: 100%;
+  margin-bottom: 15px;
+}
+pre {
+  background: var(--bg);
+  padding: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 40vh;
+  overflow: auto;
+}
+#open,
+.shade {
+  display: none;
+}
+.back {
+  display: inline-block;
+  padding: 10px 5.6%;
+  color: var(--accent);
+}
+.v-bar .back {
+  padding: 0;
+}
+@media (max-width: 1050px) {
+  aside {
+    display: none;
+  }
+  .opened aside {
+    display: flex;
+  }
+  .opened .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+  }
+  .shell {
+    margin: 0;
+  }
+  #open {
+    display: grid;
+  }
+  .crumb {
+    margin-right: auto;
+    margin-left: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .top {
+    height: 60px;
+  }
+  #search span,
+  kbd,
+  .source span,
+  .crumb svg,
+  .devices {
+    display: none;
+  }
+  .crumb {
+    font-size: 0;
+    gap: 0;
+  }
+  .crumb b {
+    font-size: 14px;
+  }
+  #search {
+    padding: 8px;
+    border: 0;
+    background: none;
+  }
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+  #catalog {
+    padding-top: 26px;
+  }
+  .example > header {
+    padding: 10px 12px;
+    gap: 0;
+  }
+  .example h2 {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .picker select {
+    padding-block: 8px;
+  }
+  .vk figure {
+    margin-inline: 0;
+  }
+}
