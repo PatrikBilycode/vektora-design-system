@@ -1,0 +1,499 @@
+@font-face {
+  font-family: VektoraManrope;
+  src: url(assets/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: VektoraManrope;
+  src: url(assets/manrope-latin-ext-wght-normal.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-024F;
+}
+.vk {
+  --black: #050611;
+  --midnight: #10132b;
+  --cyan: #00d9ff;
+  --blue: #065cff;
+  --violet: #6325ed;
+  --purple: #db36ff;
+  --platinum: #f5f5fa;
+  --silver: #a9b0c9;
+  --bg: var(--black);
+  --surface: #101220;
+  --fg: var(--platinum);
+  --muted: var(--silver);
+  --accent: var(--cyan);
+  --primary: var(--blue);
+  --end: var(--purple);
+  --font: VektoraManrope, Arial, sans-serif;
+  --display: var(--font);
+  --radius: 10px;
+  --gap: 20px;
+  --shadow: 0 12px 35px #0001;
+  color-scheme: dark;
+}
+:where(.vk)[data-mode="light"] {
+  --bg: #f4f6fb;
+  --fg: #10132b;
+  --surface: white;
+  --muted: #505b73;
+  --accent: #005dc4;
+  --end: var(--violet);
+  color-scheme: light;
+}
+:where(.vk)[data-brand="forma"] {
+  --primary: #99401f;
+  --accent: #ffaf81;
+  --end: #dd8560;
+  --display: Georgia, serif;
+  --radius: 2px;
+  --surface: #302824;
+  --bg: #211e1a;
+  --muted: #dfcbb9;
+  --gap: 26px;
+}
+:where(.vk)[data-brand="forma"][data-mode="light"] {
+  --bg: #f6f2e9;
+  --surface: #fffdf9;
+  --fg: #30251e;
+  --accent: #913816;
+  --muted: #695c54;
+  --end: #853e24;
+}
+:where(.vk)[data-brand="luma"] {
+  --primary: #006857;
+  --accent: #62f5bb;
+  --end: #b9fa75;
+  --radius: 26px;
+  --surface: #123831;
+  --bg: #05211c;
+  --muted: #aad4c2;
+  --gap: 24px;
+}
+:where(.vk)[data-brand="luma"][data-mode="light"] {
+  --bg: #ecfff7;
+  --surface: white;
+  --fg: #062c26;
+  --accent: #006956;
+  --muted: #406156;
+  --end: #216e27;
+}
+.vk,
+:where(.vk) * {
+  box-sizing: border-box;
+}
+:where(.vk) h1,
+:where(.vk) h2,
+:where(.vk) h3,
+:where(.vk) p {
+  margin: 0;
+}
+.vk {
+  font: 500 15px/1.6 var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  --line: color-mix(in srgb, var(--fg) 13%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.vk {
+  container-type: inline-size;
+}
+:where(.vk) a,
+:where(.vk) button,
+:where(.vk) input,
+:where(.vk) textarea,
+:where(.vk) select {
+  font: inherit;
+  color: inherit;
+}
+:where(.vk) a {
+  text-decoration: none;
+}
+:where(.vk) button,
+:where(.vk) select {
+  cursor: pointer;
+}
+:where(.vk) button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+:where(.vk) svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+:where(.vk) :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(.vk) .v-row,
+:where(.vk) .v-actions,
+:where(.vk) .v-btn,
+:where(.vk) .v-bar,
+:where(.vk) .v-links {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  flex-wrap: wrap;
+}
+:where(.vk) .v-row,
+:where(.vk) .v-bar {
+  justify-content: space-between;
+}
+:where(.vk) .v-actions {
+  gap: 14px;
+  margin-top: 30px;
+}
+:where(.vk) .v-btn {
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 22px;
+  background: var(--primary);
+  border-radius: var(--radius);
+  color: white;
+  font-weight: 750;
+  font-size: 14px;
+  min-height: 46px;
+}
+:where(.vk) .v-alt {
+  background: color-mix(in srgb, var(--surface) 44%, transparent);
+  color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+}
+:where(.vk) .v-btn:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+:where(.vk) .v-block,
+:where(.vk) .v-bar,
+:where(.vk) .v-hero {
+  padding: clamp(24px, 5.6cqw, 90px);
+}
+:where(.vk) .v-bar {
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+:where(.vk) .v-brand {
+  font: 800 22px var(--display);
+  letter-spacing: 0.07em;
+}
+:where(.vk) .v-links a:hover,
+:where(.vk) .v-bar a:hover {
+  text-decoration: underline;
+}
+:where(.vk) .v-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(48px, 6cqw, 100px);
+}
+:where(.vk) .v-wave:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/wave.webp) right center/100% 100% no-repeat;
+  mix-blend-mode: screen;
+  z-index: -1;
+}
+:where(.vk) .v-wave {
+  background: radial-gradient(
+    ellipse at 75% 65%,
+    var(--midnight),
+    var(--bg) 62%
+  );
+}
+:where(.vk)[data-mode="light"] .v-wave,
+:where(.vk)[data-brand]:not([data-brand="vektora"]) .v-wave {
+  background: var(--bg);
+}
+:where(.vk)[data-mode="light"] .v-wave:before {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+:where(.vk)[data-brand="forma"] .v-wave:before {
+  filter: sepia(1);
+}
+:where(.vk)[data-brand="forma"][data-mode="light"] .v-wave:before {
+  filter: invert(1) sepia(1);
+}
+:where(.vk)[data-brand="luma"] .v-wave:before {
+  filter: hue-rotate(-85deg);
+}
+:where(.vk)[data-brand="luma"][data-mode="light"] .v-wave:before {
+  filter: invert(1) hue-rotate(110deg);
+}
+:where(.vk) .v-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+:where(.vk) .v-label:before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+}
+:where(.vk) .v-title {
+  font: 800 clamp(36px, 6.1cqw, 88px)/1.08 var(--display);
+  letter-spacing: -0.055em;
+}
+:where(.vk) .v-title span {
+  background: linear-gradient(100deg, var(--accent), #5481ff 52%, var(--end));
+  background-clip: text;
+  color: transparent;
+}
+:where(.vk)[data-brand]:not([data-brand="vektora"]) .v-title span {
+  background: linear-gradient(90deg, var(--accent), var(--end));
+  background-clip: text;
+}
+.vk p {
+  color: var(--muted);
+  margin-top: 14px;
+}
+:where(.vk) .v-hero p {
+  font-size: clamp(15px, 1.6cqw, 20px);
+  max-width: 28em;
+  margin-top: 22px;
+}
+:where(.vk) .v-center {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, var(--wash), transparent 65%),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) center/65px 100%;
+}
+:where(.vk) .v-center :is(.v-actions, .v-label) {
+  justify-content: center;
+}
+:where(.vk) .v-center p {
+  margin-inline: auto;
+}
+:where(.vk) .v-grid,
+:where(.vk) .v-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: var(--gap);
+}
+:where(.vk) .v-split {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+:where(.vk) .v-split img,
+:where(.vk) .v-card img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+:where(.vk) .v-card {
+  background: var(--surface);
+  padding: clamp(18px, 2.4cqw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+:where(.vk) .v-card > svg {
+  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  margin-bottom: 24px;
+}
+:where(.vk) .v-card h3,
+:where(.vk) .v-heading {
+  font: 750 clamp(22px, 2.2cqw, 34px)/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+:where(.vk) .v-heading {
+  font-size: clamp(30px, 4cqw, 60px);
+  margin-bottom: var(--gap);
+}
+:where(.vk) .v-card strong {
+  display: block;
+  font-size: 26px;
+  margin-top: 12px;
+}
+:where(.vk) .v-card label {
+  display: block;
+  margin-bottom: 16px;
+}
+:where(.vk) .v-card :is(input, textarea) {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: 6px;
+}
+:where(.vk) .v-table {
+  overflow: auto;
+}
+:where(.vk) .v-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+:where(.vk) .v-table :is(td, th) {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--line);
+}
+:where(.vk) .v-table th {
+  color: var(--muted);
+}
+:where(.vk) .v-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 3px;
+  margin-top: 15px;
+}
+:where(.vk) .v-days button {
+  padding-block: 9px;
+  border-radius: var(--radius);
+}
+:where(.vk) .v-days button:hover,
+:where(.vk) .v-days [aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+}
+:where(.vk) .v-nav {
+  position: relative;
+}
+:where(.vk) .v-nav summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px;
+}
+:where(.vk) .v-nav[open] .v-links {
+  padding-top: 16px;
+}
+:where(.vk) .v-stack {
+  display: grid;
+  gap: var(--gap);
+}
+:where(.vk) .v-chart {
+  display: flex;
+  gap: 4%;
+  align-items: end;
+  height: 170px;
+  margin: 26px 0;
+}
+:where(.vk) .v-chart div {
+  flex: 1;
+  background: linear-gradient(var(--accent), var(--primary));
+  border-radius: 5px 5px 0 0;
+  text-align: center;
+  position: relative;
+}
+:where(.vk) .v-chart small {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+@container (max-width:760px) {
+  :where(.vk) .v-split {
+    grid-template-columns: 1fr;
+  }
+  :where(.vk) .v-wave:before {
+    background-size: auto 100%;
+    opacity: 0.28;
+  }
+  :where(.vk) .v-links {
+    gap: 12px;
+  }
+  :where(.vk) .v-actions {
+    gap: 10px;
+  }
+  :where(.vk) .v-btn {
+    padding: 12px 14px;
+  }
+  :where(.vk) .v-bar {
+    gap: 12px;
+  }
+  :where(.vk) .v-hero p {
+    max-width: 23em;
+  }
+}
+@container (min-width:761px) {
+  :where(.vk) .v-wave:before {
+    mask-image: linear-gradient(90deg, transparent 32%, #0002 46%, black 64%);
+  }
+}
+:where(.vk) .v-table select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px;
+}
+:where(.vk) .v-chart {
+  margin-bottom: 52px;
+}
+:where(.vk) .v-chart small {
+  font-size: 12px;
+}
+.vk figure {
+  margin-inline: 0;
+}
+:where(.vk) .v-nav[open] {
+  width: 100%;
+}
+:where(.vk) .v-card [data-step] {
+  min-width: 36px;
+  min-height: 36px;
+}
+:where(.vk) .v-mobile {
+  display: none;
+}
+@container (max-width:670px) {
+  :where(.vk) .v-site > .v-links,
+  :where(.vk) .v-site > .v-btn {
+    display: none;
+  }
+  :where(.vk) .v-site .v-mobile {
+    display: block;
+  }
+  :where(.vk) .v-site .v-mobile:has([open]) {
+    width: 100%;
+  }
+  :where(.vk) .v-grid,
+  :where(.vk) .v-stack {
+    min-width: 0;
+  }
+  :where(.vk) .v-card h3 {
+    overflow-wrap: anywhere;
+  }
+}
+:where(.vk) .v-card textarea {
+  resize: vertical;
+}
+@media (forced-colors: active) {
+  :where(.vk) .v-title span {
+    color: CanvasText;
+  }
+}
+dialog.vk {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  width: min(660px, 94vw);
+  max-height: 85dvh;
+}
+dialog.vk::backdrop {
+  background: #010311ac;
+  backdrop-filter: blur(5px);
+}
+dialog.vk > .v-row {
+  margin-bottom: 20px;
+}
